@@ -1,17 +1,8 @@
 using System.Text.Json.Serialization;
-//using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-// builder.Services.AddDbContext<OrganizadorContext>(options =>
-//     options.UseSqlServer(builder.Configuration.GetConnectionString("PostgreSqlConnection")));
-
-// builder.Services.AddDbContext<OrganizadorContext>(options =>
-//     options.UseNpgsql(builder.Configuration.GetConnectionString("PostgreSqlConnection"))
-// );
 
 builder.Services.AddSingleton<Func<NpgsqlConnection>>(sp =>
     () => new NpgsqlConnection(sp.GetRequiredService<IConfiguration>()
